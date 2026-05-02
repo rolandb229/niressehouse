@@ -91,10 +91,10 @@ export default function AdminDashboard() {
       <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-red-200 bg-red-50 p-8 text-center">
         <AlertCircle className="h-10 w-10 text-red-500" />
         <div>
-          <p className="font-semibold text-red-700">Connexion MySQL impossible</p>
+          <p className="font-semibold text-red-700">Erreur de connexion à la base de données</p>
           <p className="mt-1 text-sm text-red-600">{error}</p>
           <p className="mt-2 text-xs text-red-500">
-            Assurez-vous que XAMPP est démarré et que la base de données &ldquo;niressehouse&rdquo; existe.
+            Vérifiez que les variables d&apos;environnement DB_HOST, DB_USER, DB_PASSWORD et DB_NAME sont bien configurées.
           </p>
         </div>
         <button

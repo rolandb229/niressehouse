@@ -82,7 +82,7 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error("[login]", err)
     return NextResponse.json(
-      { error: "Impossible de se connecter à la base de données. Vérifiez que XAMPP/MySQL est démarré." },
+      { error: "Impossible de se connecter à la base de données. Veuillez réessayer ultérieurement." },
       { status: 500 }
     )
   }

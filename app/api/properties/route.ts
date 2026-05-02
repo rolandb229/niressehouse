@@ -93,7 +93,7 @@ export async function GET(request: Request) {
   } catch (err) {
     console.error("[GET /api/properties]", err)
     return NextResponse.json(
-      { error: "Erreur serveur. Vérifiez que XAMPP/MySQL est démarré." },
+      { error: "Erreur serveur. Veuillez réessayer ultérieurement." },
       { status: 500 }
     )
   }
@@ -156,7 +156,7 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error("[POST /api/properties]", err)
     return NextResponse.json(
-      { error: "Erreur serveur. Vérifiez que XAMPP/MySQL est démarré." },
+      { error: "Erreur serveur. Veuillez réessayer ultérieurement." },
       { status: 500 }
     )
   }

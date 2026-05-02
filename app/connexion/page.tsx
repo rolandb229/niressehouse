@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { Home, LogIn, Eye, EyeOff, AlertCircle, Database } from "lucide-react"
+import { Home, LogIn, Eye, EyeOff, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export default function ConnexionPage() {
@@ -35,7 +35,7 @@ export default function ConnexionPage() {
 
       router.push("/admin")
     } catch {
-      setError("Impossible de joindre le serveur. Vérifiez que XAMPP est démarré.")
+      setError("Impossible de joindre le serveur. Veuillez réessayer ultérieurement.")
     } finally {
       setLoading(false)
     }
@@ -119,23 +119,7 @@ export default function ConnexionPage() {
             </Button>
           </form>
 
-          {/* DB Info */}
-          <div className="mt-6 rounded-lg bg-secondary p-3">
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <Database className="h-3.5 w-3.5 text-[#0B1F3A]" />
-              Connexion MySQL (XAMPP)
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Identifiant admin : <span className="font-medium text-foreground">niressedigital@gmail.com</span>
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Mot de passe : <span className="font-medium text-foreground">admin123</span>
-            </p>
-            <p className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground">
-              Assurez-vous que XAMPP est démarré (Apache + MySQL) et que la base{" "}
-              <span className="font-medium text-foreground">niressehouse</span> est importée via phpMyAdmin.
-            </p>
-          </div>
+
         </div>
 
         <p className="mt-6 text-center text-xs text-muted-foreground">

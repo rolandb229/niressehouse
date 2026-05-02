@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server"
-import { writeFile, mkdir } from "fs/promises"
-import path from "path"
+import { put, del } from "@vercel/blob"
 import { execute, query } from "@/lib/mysql"
 
-// POST /api/upload — Upload d'images pour un bien (max 4)
+// POST /api/upload — Upload d'images pour un bien (max 4) via Vercel Blob
 export async function POST(request: Request) {
   try {
     const formData = await request.formData()
@@ -35,10 +34,6 @@ export async function POST(request: Request) {
     const remaining = 4 - currentCount
     const toUpload = files.slice(0, remaining)
 
-    // Créer le dossier uploads si nécessaire
-    const uploadsDir = path.join(process.cwd(), "public", "uploads")
-    await mkdir(uploadsDir, { recursive: true })
-
     const uploadedUrls: string[] = []
 
     for (let i = 0; i < toUpload.length; i++) {
@@ -59,11 +54,10 @@ export async function POST(request: Request) {
 
       const ext = file.name.split(".").pop()?.toLowerCase() || "jpg"
       const filename = `property_${propertyId}_${Date.now()}_${i}.${ext}`
-      const filepath = path.join(uploadsDir, filename)
-      const url = `/uploads/${filename}`
 
-      const buffer = Buffer.from(await file.arrayBuffer())
-      await writeFile(filepath, buffer)
+      // Upload vers Vercel Blob
+      const blob = await put(filename, file, { access: "public" })
+      const url = blob.url
 
       // Récupérer le prochain ordre
       const orderResult = await query<{ max_ordre: number }>(
@@ -89,7 +83,7 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error("[POST /api/upload]", err)
     return NextResponse.json(
-      { error: "Erreur lors de l'upload. Vérifiez que XAMPP est démarré." },
+      { error: "Erreur lors de l'upload. Vérifiez la configuration du serveur." },
       { status: 500 }
     )
   }
@@ -106,7 +100,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: "image_id et property_id sont requis." }, { status: 400 })
     }
 
-    // Récupérer l'URL avant suppression pour effacer le fichier
+    // Récupérer l'URL avant suppression pour effacer le blob
     const images = await query<{ image_url: string }>(
       "SELECT image_url FROM property_images WHERE id = ? AND property_id = ?",
       [imageId, propertyId]
@@ -124,14 +118,12 @@ export async function DELETE(request: Request) {
       [imageId, propertyId]
     )
 
-    // Supprimer le fichier physique si c'est un upload local
-    if (imageUrl.startsWith("/uploads/")) {
+    // Supprimer le fichier depuis Vercel Blob si c'est une URL Blob
+    if (imageUrl && imageUrl.startsWith("https://")) {
       try {
-        const { unlink } = await import("fs/promises")
-        const filepath = path.join(process.cwd(), "public", imageUrl)
-        await unlink(filepath)
+        await del(imageUrl)
       } catch {
-        // Fichier déjà supprimé ou introuvable, on ignore
+        // Blob déjà supprimé ou introuvable, on ignore
       }
     }
 

@@ -51,7 +51,7 @@ export default function SearchResults() {
       setProperties(data.properties || [])
       setPage(1)
     } catch {
-      setError("Impossible de charger les biens. Vérifiez que XAMPP/MySQL est démarré.")
+      setError("Impossible de charger les biens. Veuillez réessayer ultérieurement.")
     } finally {
       setLoading(false)
     }
